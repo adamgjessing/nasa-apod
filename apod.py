@@ -29,14 +29,16 @@ def download_image(url, save_path):
 def set_wallpaper(image_path):
     script = f'tell application "System Events" to tell every desktop to set picture to "{image_path}"'
     subprocess.run(["osascript", "-e", script])
+    subprocess.run(["killall", "Dock"])
     print("Wallpaper set!")
-
+	
 if __name__ == "__main__":
 	nasa_response = get_apod()
 	
 	if nasa_response["media_type"] == "image":
 		image_url = nasa_response["hdurl"]
-		save_path = os.path.expanduser("~/Pictures/NASA/apod.jpg")
+		date = nasa_response["date"]
+		save_path = os.path.expanduser(f"~/Pictures/NASA/apod_{date}.jpg")
 		download_image(image_url, save_path)
 		set_wallpaper(save_path)
 	else:
